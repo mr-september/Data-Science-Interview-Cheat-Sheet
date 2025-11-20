@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "sh -c \"if [ -d docs ]; then touch docs/.nojekyll; fi\"",
+    "deploy": "npm run build",
     "preview": "vite preview"
   },
   "dependencies": {
