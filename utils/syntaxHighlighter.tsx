@@ -26,29 +26,28 @@ const syntaxColors: SyntaxColors = {
   }
 };
 
+const patterns: any = {
+  python: {
+    comment: /^(#.*)/,
+    string: /^("|')((?:\\\1|(?:(?!\1).))*)\1/,
+    keyword: /^\b(import|from|def|return|class|if|else|elif|while|for|in|try|except|with|as|pass|lambda|print|None|True|False|del|break|continue|yield|async|await)\b/,
+    // Expanded builtins with engineering tools: torch, fastapi, uvicorn, concurrent, etc.
+    builtin: /^\b(pd|np|plt|sns|stats|os|sys|zipfile|sm|pca|cluster|plot_acf|plot_pacf|adfuller|seasonal_decompose|PolynomialFeatures|deque|defaultdict|Counter|heapq|bisect|math|itertools|functools|cache|lru_cache|set|list|dict|str|int|float|len|range|enumerate|zip|sorted|min|max|sum|abs|torch|FastAPI|uvicorn|ThreadPoolExecutor|Pool)\b/,
+    number: /^\b\d+(\.\d+)?\b/,
+    decorator: /^@\w+/
+  },
+  sql: {
+    comment: /^(--.*)/,
+    string: /^("|')((?:\\\1|(?:(?!\1).))*)\1/,
+    keyword: /^\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|WITH|DISTINCT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|IN|IS|NULL)\b/i,
+    function: /^\b(SUM|AVG|COUNT|MIN|MAX|COALESCE|DATE_TRUNC|LAG|LEAD|RANK|DENSE_RANK|ROW_NUMBER|OVER|PARTITION)\b/i,
+    number: /^\b\d+(\.\d+)?\b/
+  }
+};
+
 export const highlightCode = (code: string, lang: string) => {
   if (!code) return [];
   
-  // Simple tokenizer patterns
-  const patterns: any = {
-    python: {
-      comment: /^(#.*)/,
-      string: /^("|')((?:\\\1|(?:(?!\1).))*)\1/,
-      keyword: /^\b(import|from|def|return|class|if|else|elif|while|for|in|try|except|with|as|pass|lambda|print|None|True|False|del|break|continue|yield|async|await)\b/,
-      // Expanded builtins with engineering tools: torch, fastapi, uvicorn, concurrent, etc.
-      builtin: /^\b(pd|np|plt|sns|stats|os|sys|zipfile|sm|pca|cluster|plot_acf|plot_pacf|adfuller|seasonal_decompose|PolynomialFeatures|deque|defaultdict|Counter|heapq|bisect|math|itertools|functools|cache|lru_cache|set|list|dict|str|int|float|len|range|enumerate|zip|sorted|min|max|sum|abs|torch|FastAPI|uvicorn|ThreadPoolExecutor|Pool)\b/,
-      number: /^\b\d+(\.\d+)?\b/,
-      decorator: /^@\w+/
-    },
-    sql: {
-      comment: /^(--.*)/,
-      string: /^("|')((?:\\\1|(?:(?!\1).))*)\1/,
-      keyword: /^\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|WITH|DISTINCT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|IN|IS|NULL)\b/i,
-      function: /^\b(SUM|AVG|COUNT|MIN|MAX|COALESCE|DATE_TRUNC|LAG|LEAD|RANK|DENSE_RANK|ROW_NUMBER|OVER|PARTITION)\b/i,
-      number: /^\b\d+(\.\d+)?\b/
-    }
-  };
-
   const config = patterns[lang] || patterns.python;
   const colors = syntaxColors[lang] || syntaxColors.python;
   
